@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo accounts</title>
+
+    <style>
+        :root{
+            --navy:#172554;
+            --blue:#315bea;
+            --blue-dark:#2448c5;
+            --muted:#64748b;
+            --border:#e2e8f0;
+            --background:#f4f7fb;
+            --green:#15803d;
+        }
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 16px;
+            color: #1e293b;
+            background:var(--background);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .header{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+        .page{
+            width: min(100%, 960px);
+            margin: 0 auto;
+
+        }
+        .brand{
+            color:var(--navy);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+        .secure-label{
+            color:var(--muted);
+            font-size: 1rem;
+            text-align: center;
+
+        }
+        .checkout{
+            display: grid;
+            grid-template-columns: 1.3fr 0.8fr;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 12px 35px rgb(15 35 42/8%);
+        }
+        .form-section{
+            padding: 32px;
+        }
+        h1{
+            margin: 0 0 8px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        h2{
+            margin: 0 0 28px;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        .field{
+            margin-bottom: 17px;
+        }
+        .label{
+            display: block;
+            margin-bottom: 7px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        input{
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            color: #2448c5;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus{
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgb(50 94 235/15%);
+        }
+        input::placeholder{
+            color: #94a3b8;
+        }
+        .row{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .payment-option{
+            display:inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 20px;
+            padding: 13px;
+            border: 1px solid var(--blue);
+            border-radius: 10px;
+            background: #f5f7ff;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+            
+             
+        }
+        .payment-option input{
+            width: auto;
+            accent-color: var(--blue);
+            
+        }
+        .pay-button{
+            width: 100%;
+            padding: 14px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--blue);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor:pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .success{
+            display: none;
+            margin-top: 16px;
+            padding: 13px;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            background: #f0fdf4;
+            color: var(--green);
+            line-height: 1.50;
+        }
+        @media(max-width:700px){
+            body{
+                padding: 20px 12px;
+            }
+            .checkout{
+                grid-template-columns: 1fr;
+            }
+            .form-section{
+                padding: 24px;
+            }
+        }
+        @media(max-width:420px){
+            .row{
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+
+
+    </style>
+    <script>
+        function showForm(){
+    let selected=
+    document.querySelector('input[name="payment"]:checked').ariaValueMax;
+    if(selected==="card"){
+        document.getElementById("cardForm").style.display="block";
+        
+        document.getElementById("momoForm").style.display="none";
+        
+    }
+    else{
+        document.getElementById("cardForm").style.display="none";
+
+        document.getElementById("momoForm").style.display="block";
+        
+        
+    }
+
+}
+    </script>
+</head>
+<body>
+    <main class="page">
+        <header>
+            <div class="brand">GypsyPay</div>
+            <div class="secure-label">secure checkout</div>
+        </header>
+        <div class="checkout">
+            <section class="form-section">
+              <h1>Complete your payment</h1>
+              <p class="intro">Enter your details below to finish your order</p>
+              <form id="paymentForm">
+
+                <h2>Contact Information</h2>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email"
+                    name="email"
+                    type="email"
+                    placeholder="user@gmail.com"
+                    autocomplete="email " required>
+                </div>
+
+                <h2>Payment methods</h2>
+                <label class="payment-option">
+                    <input type="radio"
+                    name="paymentmethod" 
+                    value="card" checked
+                    onchange="showForm()">
+                    Credit or debit card/Momo pay
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio"
+                    name="paymentmethod" 
+                    value="momo" 
+                    onclick="window.location.href='momo.html'">
+                    Momo pay
+                </label>
+                
+                <div class="field">
+                    <label for="cardName">Exact name on card</label>
+                    <input id="cardName"
+                    name="cardName"
+                    type="text"
+                    placeholder="Adam Mahama"
+                    autocomplete="cc-name" required>
+                    
+                </div>
+
+                <div class="field">
+                    <label for="cardNumber">Card number</label>
+                    <input id="cardNumber"
+                    name="cardNumber"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="1234567890123456"
+                    autocomplete="cc-number"
+                    maxlength="16" required>
+                    
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                    <label for="expiry">Expiration date</label>
+                    <input id="expiry"
+                    name="expiry"
+                    type="text"
+                    placeholder=" MM/YY"
+                    autocomplete="cc-exp"
+                    maxlength="5" required>
+                    </div>
+                
+
+                <div class="field">
+                    <label for="cvc">Security code</label>
+                    <input id="cvc"
+                    name="cvc"
+                    type="password"
+                    inputmode="numeric"
+                    placeholder=" 123"
+                    autocomplete="cc-csc"
+                    maxlength="3" required>
+                    </div>
+                    
+                    <div class="field">
+                    <label for="amount">Enter amount</label>
+                    <input id="amount"
+                    name="amount"
+                    type="number"
+                    inputmode="numeric"
+                    placeholder=" $0.000"
+                    autocomplete="cc-number"
+                    maxlength="10" required>
+                    </div>
+                </div>
+                <button class="pay-button" type="submit">Pay</button>
+                
+
+                <div class="success"
+                id="successMessage"
+                role="status">
+                Payment submitted! No charges was made
+
+                     
+                </div>
+              </form>
+            </section>
+            
+
+            
+
+        </div>
+        
+    </main>
+    
+
+</body>
+</html>
